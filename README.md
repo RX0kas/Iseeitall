@@ -8,7 +8,7 @@ Someone emptied a chest, dug a suspicious tunnel straight to the diamonds, or br
 
 ## Features
 
-### 🔎 Searchable history
+### Searchable history
 Every logged action is saved with the player, the target, the position and the time. Search it in game:
 - **by player**, even offline: `/isia lookup player Steve 2h`
 - **by area** around you: `/isia lookup radius 10 1d`
@@ -16,7 +16,7 @@ Every logged action is saved with the player, the target, the position and the t
 
 Results are clickable: hover the time to see the exact date, click the coordinates to teleport there.
 
-### ⛏️ Find who dug a tunnel
+### Find who dug a tunnel
 Found a strange mining tunnel? Stand in it and run `/isia mining 30 7d`:
 
 ```
@@ -27,7 +27,7 @@ Alex: 18 block(s), last 3d ago
 
 Click a name to list every block that player broke there. With `/isia inspect`, **right-click** the walls of the tunnel to see who broke the block that used to be in front of them.
 
-### 🚨 X-ray alerts
+### X-ray alerts
 Someone using X-ray digs straight from one vein to the next: they find a lot of diamonds, ancient debris or emeralds while breaking very few blocks. ISIA notices it and warns every online OP:
 
 ```
@@ -36,12 +36,12 @@ Someone using X-ray digs straight from one vein to the next: they find a lot of 
 
 Alerts are also saved, so `/isia alerts` shows the ones you missed while no staff was online. Thresholds can be changed in the config.
 
-> ⚠️ An alert is a hint, not a proof: a player exploring caves can also find ores while breaking few blocks. Check with `/isia mining` and `/isia inspect` before taking action.
+> An alert is a hint, not a proof: a player exploring caves can also find ores while breaking few blocks. Check with `/isia mining` and `/isia inspect` before taking action.
 
-### 📜 Console logs
+### Console logs
 Breaking blocks, hitting entities, using items, opening containers, interacting with entities, sleeping: choose what is written to the server console.
 
-### 🧪 Steal detection (experimental)
+### Steal detection (experimental)
 ISIA remembers what each container holds and who opened it last. When it is opened again, it logs what the previous player took or put. Disabled by default.
 
 ## Installation
