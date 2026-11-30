@@ -1,5 +1,7 @@
 package fr.ninjagoku4560.iseeitall;
 
+import fr.ninjagoku4560.iseeitall.history.Action;
+import fr.ninjagoku4560.iseeitall.history.History;
 import fr.ninjagoku4560.iseeitall.utilities.BlockUtil;
 import fr.ninjagoku4560.iseeitall.utilities.ModConfig;
 import fr.ninjagoku4560.iseeitall.utilities.getName;
@@ -21,17 +23,24 @@ public class Event {
      * config itself, so /reloadISIAConfig only has to reload the config.
      */
     public static void register() {
-        // Player broke a block
+        // Player broke a block. Always saved in the history (needed to find who dug a tunnel),
+        // logWhenBreakBlock only controls the console message because mining would flood it.
         PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) -> {
-            if (ModConfig.get(ModConfig.LOG_WHEN_BREAK_BLOCK) && getPlayerInfo.shouldLog(player)) {
-                Iseeitall.LOGGER.info("The player {} broke {} at {}", player.getName().getString(), getName.Block(state.getBlock()), pos.toShortString());
+            if (!getPlayerInfo.shouldLog(player)) {
+                return;
+            }
+            String block = getName.Block(state.getBlock());
+            if (ModConfig.get(ModConfig.LOG_WHEN_BREAK_BLOCK)) {
+                History.log(player, Action.BREAK, block, world, pos);
+            } else {
+                History.save(player.getUUID(), player.getName().getString(), Action.BREAK, block, null, world, pos);
             }
         });
 
         // Player hit an entity
         AttackEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
-            if (ModConfig.get(ModConfig.LOG_WHEN_HIT_ENTITY) && getPlayerInfo.shouldLog(player)) {
-                Iseeitall.LOGGER.info("The player {} hit {}", player.getName().getString(), getName.Entity(entity));
+            if (!world.isClientSide() && ModConfig.get(ModConfig.LOG_WHEN_HIT_ENTITY) && getPlayerInfo.shouldLog(player)) {
+                History.log(player, Action.HIT, getName.Entity(entity), world, entity.blockPosition());
             }
             return InteractionResult.PASS;
         });
@@ -39,8 +48,8 @@ public class Event {
         // Player used an item
         UseItemCallback.EVENT.register((player, world, hand) -> {
             ItemStack heldItemStack = player.getItemInHand(hand);
-            if (ModConfig.get(ModConfig.LOG_WHEN_USE_ITEM) && !heldItemStack.isEmpty() && getPlayerInfo.shouldLog(player)) {
-                Iseeitall.LOGGER.info("The player {} used {}", player.getName().getString(), getName.Item(heldItemStack.getItem()));
+            if (!world.isClientSide() && ModConfig.get(ModConfig.LOG_WHEN_USE_ITEM) && !heldItemStack.isEmpty() && getPlayerInfo.shouldLog(player)) {
+                History.log(player, Action.USE_ITEM, getName.Item(heldItemStack.getItem()), world, player.blockPosition());
             }
             return InteractionResult.PASS;
         });
@@ -48,17 +57,17 @@ public class Event {
         // Player used a storage block. The callback runs for each hand, only log the main hand once.
         UseBlockCallback.EVENT.register((player, world, hand, hitResult) -> {
             BlockPos pos = hitResult.getBlockPos();
-            if (ModConfig.get(ModConfig.LOG_WHEN_USE_BLOCK) && hand == InteractionHand.MAIN_HAND
+            if (!world.isClientSide() && ModConfig.get(ModConfig.LOG_WHEN_USE_BLOCK) && hand == InteractionHand.MAIN_HAND
                     && BlockUtil.isStorageBlock(world.getBlockState(pos).getBlock()) && getPlayerInfo.shouldLog(player)) {
-                Iseeitall.LOGGER.info("The player {} used {} at {}", player.getName().getString(), getName.Block(world, pos), pos.toShortString());
+                History.log(player, Action.USE_BLOCK, getName.Block(world, pos), world, pos);
             }
             return InteractionResult.PASS;
         });
 
         // Player used an entity (ride, trade...). The callback runs for each hand, only log the main hand once.
         UseEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
-            if (ModConfig.get(ModConfig.LOG_WHEN_USE_ENTITY) && hand == InteractionHand.MAIN_HAND && getPlayerInfo.shouldLog(player)) {
-                Iseeitall.LOGGER.info("The player {} used {}", player.getName().getString(), getName.Entity(entity));
+            if (!world.isClientSide() && ModConfig.get(ModConfig.LOG_WHEN_USE_ENTITY) && hand == InteractionHand.MAIN_HAND && getPlayerInfo.shouldLog(player)) {
+                History.log(player, Action.USE_ENTITY, getName.Entity(entity), world, entity.blockPosition());
             }
             return InteractionResult.PASS;
         });

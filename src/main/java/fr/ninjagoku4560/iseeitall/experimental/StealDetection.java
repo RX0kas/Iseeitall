@@ -4,10 +4,11 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParseException;
 import fr.ninjagoku4560.iseeitall.Iseeitall;
+import fr.ninjagoku4560.iseeitall.history.Action;
+import fr.ninjagoku4560.iseeitall.history.History;
 import fr.ninjagoku4560.iseeitall.utilities.BlockUtil;
 import fr.ninjagoku4560.iseeitall.utilities.ModConfig;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
@@ -29,7 +30,6 @@ import java.util.TreeSet;
 public class StealDetection {
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Path DATA_FOLDER = FabricLoader.getInstance().getGameDir().resolve("ISIAdata");
 
     /** What is saved for one container. contents: item id -> total count. */
     record ContainerRecord(String dimension, int x, int y, int z, String owner, String lastOpenedBy, Map<String, Integer> contents) {}
@@ -68,14 +68,14 @@ public class StealDetection {
             if (!owner.equals(playerName)) {
                 Iseeitall.LOGGER.warn("{} opened a container owned by {} at {} in {}", playerName, owner, pos.toShortString(), dimension);
             }
-            logDifferences(previous, contents, pos);
+            logDifferences(previous, contents, level, pos);
         }
 
         write(file, new ContainerRecord(dimension, pos.getX(), pos.getY(), pos.getZ(), owner, playerName, contents));
     }
 
     /** Compares the saved content with the current one: the change was made by the last player who opened it. */
-    static void logDifferences(ContainerRecord previous, Map<String, Integer> current, BlockPos pos) {
+    static void logDifferences(ContainerRecord previous, Map<String, Integer> current, ServerLevel level, BlockPos pos) {
         Map<String, Integer> before = previous.contents() == null ? Map.of() : previous.contents();
         TreeSet<String> items = new TreeSet<>(before.keySet());
         items.addAll(current.keySet());
@@ -86,8 +86,10 @@ public class StealDetection {
             int difference = current.getOrDefault(item, 0) - before.getOrDefault(item, 0);
             if (difference < 0) {
                 taken.add(-difference + " " + item);
+                History.save(null, previous.lastOpenedBy(), Action.CONTAINER_TAKE, item, -difference, level, pos);
             } else if (difference > 0) {
                 put.add(difference + " " + item);
+                History.save(null, previous.lastOpenedBy(), Action.CONTAINER_PUT, item, difference, level, pos);
             }
         }
 
@@ -101,7 +103,7 @@ public class StealDetection {
 
     private static Path dataFile(String dimension, BlockPos pos) {
         String name = dimension.replaceAll("[^a-zA-Z0-9_.-]", "_") + "_" + pos.getX() + "_" + pos.getY() + "_" + pos.getZ() + ".json";
-        return DATA_FOLDER.resolve(name);
+        return Iseeitall.DATA_FOLDER.resolve(name);
     }
 
     private static ContainerRecord read(Path file) {
