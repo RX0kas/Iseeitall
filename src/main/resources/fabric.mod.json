@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "iseeitall",
-  "version": "1.1.0",
+  "version": "${version}",
   "name": "ISIA",
   "description": "It's a fabric server side logger mod.",
   "authors": ["ninjagoku4560"],
@@ -12,16 +12,14 @@
   "icon": "assets/iseeitall/new_icon.png",
   "environment": "server",
   "entrypoints": {
-    "client": [
-      "fr.ninjagoku4560.iseeitall.client.IseeitallClient"
-    ],
     "main": [
       "fr.ninjagoku4560.iseeitall.Iseeitall"
     ]
   },
   "depends": {
     "fabricloader": ">=${loader_version}",
-    "fabric": "*",
-    "minecraft": "${minecraft_version}"
+    "fabric-api": "*",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=25"
   }
 }

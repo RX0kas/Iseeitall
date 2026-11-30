@@ -18,6 +18,12 @@ _logWhenHitEntity=true <br>_
 _logWhenUseItem=true <br>_
 _logWhenUseBlock=true <br>_
 _logWhenUseEntity=true <br>_
+_logIfStartSleeping=false <br>_
+_logIfStopSleeping=false <br>_
+_ExperimentalFeature=false <br>_
+
+The order of the lines does not matter. Missing options are added automatically with their default value.<br>
+Use `/reloadISIAConfig` (OP level 2) to apply changes without restarting the server.
 
 ### logIfOP: <br>
 This setting is used to determine if the moderator will be log
@@ -31,5 +37,7 @@ This setting is used to determine whether you want to receive a message in the c
 This setting is used to determine whether you want to receive a message in the console if a player use a block entity <br>
 ### logWhenUseEntity:
 This setting is used to determine whether you want to receive a message in the console if a player use an entity like ride it
-
-
+### logIfStartSleeping / logIfStopSleeping:
+This setting is used to determine whether you want to receive a message in the console when a player starts / stops sleeping
+### ExperimentalFeature:
+Enables the steal detection (experimental): ISIA remembers the content of each container and who opened it last, and logs what that player took or put when the container is opened again. Data is stored in the "ISIAdata" folder.

@@ -4,8 +4,14 @@ pluginManagement {
             name = 'Fabric'
             url = 'https://maven.fabricmc.net/'
         }
-        gradlePluginPortal()
         mavenCentral()
-
+        gradlePluginPortal()
     }
 }
+
+plugins {
+    // Lets Gradle download the Java 25 toolchain automatically if it is not installed
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+rootProject.name = 'Iseeitall'
