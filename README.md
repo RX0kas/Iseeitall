@@ -1,6 +1,6 @@
 # ISIA (I See It All)
 
-[![GitHub issues](https://img.shields.io/github/issues/RX0kas/Iseeitall/bug?logo=github&logoColor=white&label=Open%20bugs)](https://github.com/RX0kas/Iseeitall/issues) [![Modrinth Version](https://img.shields.io/modrinth/v/iseeitall?logo=modrinth)](https://modrinth.com/mod/iseeitall/versions) [![CurseForge Version](https://img.shields.io/curseforge/v/930301?logo=curseforge&logoColor=orange)](https://legacy.curseforge.com/minecraft/mc-mods/isia/files) [![Report a bug](https://img.shields.io/badge/GitHub-Report_a_bug-red?logo=github)](https://github.com/RX0kas/Iseeitall/issues/new) [![Suggest a feature](https://img.shields.io/badge/GitHub-Suggest_a_feature-green?logo=github)](https://github.com/RX0kas/Iseeitall/issues/new)
+[![GitHub issues](https://img.shields.io/github/issues/RX0kas/Iseeitall/bug?logo=github&logoColor=white&label=Open%20bugs)](https://github.com/RX0kas/Iseeitall/issues) [![Modrinth Version](https://img.shields.io/modrinth/v/iseeitall?logo=modrinth)](https://modrinth.com/mod/iseeitall/versions) [[![Report a bug](https://img.shields.io/badge/GitHub-Report_a_bug-red?logo=github)](https://github.com/RX0kas/Iseeitall/issues/new) [![Suggest a feature](https://img.shields.io/badge/GitHub-Suggest_a_feature-green?logo=github)](https://github.com/RX0kas/Iseeitall/issues/new)
 
 **A server-side logger for Fabric that helps your staff find out who did what, where and when.**
 
