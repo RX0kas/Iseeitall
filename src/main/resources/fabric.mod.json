@@ -4,9 +4,13 @@
   "version": "${version}",
   "name": "ISIA",
   "description": "It's a fabric server side logger mod.",
-  "authors": ["ninjagoku4560"],
+  "authors": [
+    "RX0kas"
+  ],
   "contact": {
-    "repo": "https://github.com/ninjagoku4560/Iseeitall"
+    "homepage": "https://modrinth.com/mod/iseeitall",
+    "sources": "https://github.com/RX0kas/Iseeitall",
+    "issues": "https://github.com/RX0kas/Iseeitall/issues"
   },
   "license": "MIT",
   "icon": "assets/iseeitall/new_icon.png",
